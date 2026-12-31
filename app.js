@@ -92,7 +92,7 @@ function pattern(cols, rows, { text, motif = "heart", big, line, center, top = 0
 function fabric(slide, color, opts, share = .6) {
   const W = stage.clientWidth, H = stage.clientHeight;
   const cols = Math.max(35, (opts.text||"").length*8 + 5), w = W/cols, rows = Math.round(H*share/(w*ROW));
-  const headRows = Math.ceil(66/(w*ROW)); // keep the player controls clear
+  const headRows = Math.ceil(Math.max(66, H > W ? Math.min(W*.17, H*.09) : 0)/(w*ROW)); // keep the player controls clear
   const m = pattern(cols, rows, { ...opts, top: headRows, center: Math.round((rows+headRows)/2 - 1) });
   if (!opts.line) for (let r=0;r<Math.min(headRows,rows);r++) m[r].fill(0);
   const canvas = el("canvas"), needle = el("div","needle"), wrap = el("div","knit-wrap",canvas,needle);
@@ -261,11 +261,18 @@ function go(i) {
   index = Math.max(0, Math.min(C.slides.length-1, i));
   const s = C.slides[index], n = el("div", "slide c-"+s.color);
   t = 0; waiting = false; draw = live = null; length = s.seconds || SECONDS[s.type];
-  holder.replaceChildren(n);
+  holder.replaceChildren(n); tint();
   stage.style.setProperty("--chrome", s.type==="photo" && !s.wide ? "#fff" : getComputedStyle(n).getPropertyValue("--ink"));
   draw = BUILD[s.type](n, s) || null;
   if (draw) draw(0);
   fillers.forEach((b,k) => b.style.transform = `scaleX(${k<index?1:0})`);
+}
+/* When the story fills the screen, colour the browser's own edges to match the slide. */
+const themeTag = $('meta[name="theme-color"]');
+function tint() {
+  const full = playing && stage.clientWidth >= innerWidth - 1, slide = holder.firstElementChild;
+  const c = full && slide ? getComputedStyle(slide).backgroundColor : "";
+  document.body.style.background = c; themeTag.content = c || (playing ? "#3b0a20" : "#f5b5c3");
 }
 function step(dir) { // moving on by hand also un-pauses, as in stories
   stuck = false; sync();
@@ -288,7 +295,7 @@ function startStory() {
   stuck = held = false; playing = true; last = performance.now(); go(0); sync(); requestAnimationFrame(frame);
 }
 function backToLetter() {
-  playing = false; held = false; stage.classList.remove("holding"); $("#story-view").hidden = true; document.body.classList.remove("story"); $("#letter-view").hidden = false; sync();
+  playing = false; held = false; stage.classList.remove("holding"); $("#story-view").hidden = true; document.body.classList.remove("story"); $("#letter-view").hidden = false; sync(); tint();
 }
 
 let down = null, holdTimer;

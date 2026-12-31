@@ -52,7 +52,7 @@ main{position:fixed;inset:0}
 #stage{position:relative;width:100%;height:100%;overflow:hidden;container-type:size;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
 .side{display:none;width:48px;height:48px;border-radius:50%;color:var(--powder);place-items:center}
 .side svg{width:28px}.side:hover{background:rgba(255,220,226,.14)}
-@media(min-width:640px) and (min-height:480px){
+@media(min-width:640px) and (min-height:480px) and (orientation:landscape){
   #stage{height:min(100dvh - 40px,860px);width:auto;aspect-ratio:9/16;border-radius:16px}
   .side{display:grid}
 }
@@ -186,3 +186,30 @@ h2{font:400 clamp(30px,10.4cqw,50px)/1.06 var(--display);text-wrap:balance}
 .reply{min-height:2.9em}
 .clauses{padding-left:1.3em;display:grid;gap:1.7cqh;animation:none!important}
 .clauses li{font-size:clamp(16px,4.6cqw,20px);line-height:1.35;padding-left:.3em;animation:show .5s both}
+
+/* Wide upright screens (a phone in "Desktop site" mode, a tablet): fill the screen
+   and scale everything with it, so it looks the same as on a normal phone. */
+@media (min-width:640px) and (orientation:portrait){
+  #stage{--u:min(1cqw,.52cqh)}
+  #envelope{width:min(86vw,60vh)}
+  #for-line{font-size:9vw} #open-hint{font-size:4.4vw}
+  .seal{width:18vw;height:18vw;margin:-9vw} .seal svg{width:42%}
+  #letter-view{padding-left:4.6vw;padding-right:4.6vw}
+  #letter{max-width:none;font-size:5.8vw;padding:8vw} .cta{font-size:4.4vw;padding:1.06em 1.5em}
+  #chrome{padding:3cqw 3cqw 6cqw} #bars{gap:1cqw} #bars i{height:.8cqw}
+  #who{font-size:3.9cqw} #tools button{width:11.3cqw;height:11.3cqw} #tools svg{width:5.7cqw}
+  .top-pad{padding-top:min(24cqw,12.6cqh)}
+  h2{font-size:calc(10.4*var(--u))}
+  .copy p,.forecast li,.clauses li{font-size:calc(4.7*var(--u))}
+  .needle{height:1.8cqw}
+  .bauble .ph{border-width:1.3cqw} .bauble::before{width:.5cqw} .bauble .cap{width:5cqw;height:3.3cqw}
+  .ph.missing{font-size:calc(3.6*var(--u))}
+  .scarf strong{font-size:calc(9*var(--u))} .scarf small{font-size:calc(4.1*var(--u))} .scarf .fringe{height:5cqw}
+  .top-slide li small,.bar small,.axis,.key li{font-size:calc(4.1*var(--u))}
+  .key li{grid-template-columns:1em 1fr auto} .key i{width:1em;height:1em}
+  .bar strong{font-size:calc(7*var(--u))} .bar strong.words{font-size:calc(4.4*var(--u))}
+  .forecast li{grid-template-columns:3.1em 2em 1fr;gap:.6em} .forecast svg{width:2em}
+  .answers{gap:3cqw} .answers button,.agree{font-size:calc(6.4*var(--u));padding:.85em .9em;border-radius:3.5cqw}
+  .months-slide h2{font-size:calc(8.4*var(--u))} .cell .ph.missing{font-size:calc(4.5*var(--u))} .door{font-size:calc(6*var(--u))}
+  .count{font-size:calc(15.5*var(--u))} .actions{gap:2.5cqw} .actions button{font-size:calc(4.1*var(--u));padding:.9em 1.25em}
+}
