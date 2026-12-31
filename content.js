@@ -24,8 +24,6 @@ const CONTENT = {
 
 “You make me want to be a better man.”
 
-Jack Nicholson says it in As Good as It Gets. I mean it about you.
-
 `,
 
   slides: [
