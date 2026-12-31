@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5b5c3">
+<title>For you</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23b4234f' d='M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Marck+Script&family=Onest:wght@400;500;600&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main id="envelope-view">
+  <p id="for-line"></p>
+  <button id="envelope" aria-label="Open the letter">
+    <span class="env-back"></span>
+    <span class="env-paper"></span>
+    <span class="env-sides"></span>
+    <span class="env-bottom"></span>
+    <span class="env-flap"><span class="flap-out"></span><span class="flap-in"><canvas></canvas></span></span>
+    <span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15 3 12 3 8.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.4c0 3.6-2.5 6.6-9 12.1z"/></svg></span>
+  </button>
+  <p id="open-hint">Tap to open</p>
+</main>
+
+<main id="letter-view" hidden>
+  <article id="letter"></article>
+</main>
+
+<main id="story-view" hidden>
+  <button class="side prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <section id="stage" aria-label="Our year">
+    <div id="slide" aria-live="polite"></div>
+    <header id="chrome">
+      <div id="bars" aria-hidden="true"></div>
+      <div id="tools">
+        <span id="who"></span>
+        <button id="mute" aria-label="Mute music"></button>
+        <button id="pause" aria-label="Pause"></button>
+        <button id="close" aria-label="Back to the letter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </header>
+  </section>
+  <button class="side next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</main>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
